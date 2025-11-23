@@ -11,8 +11,8 @@ pip install -r requirements.txt
 # 2. Use sample data (100 articles included)
 cp data/news_sample.csv data/news.csv
 
-# 3. Train models (~2-3 minutes)
-python train_and_load.py
+# 3. Train models (~2-3 minutes, no Docker needed)
+python train_local.py
 
 # 4. (Optional) Evaluate performance
 python evaluate.py --sample-size 100

@@ -75,22 +75,35 @@ python prepare_data.py
 
 This will create `data/news.csv` with 7,600 articles.
 
-### 4. Train Models and Populate Database
+### 4. Train Models
 
-This step generates embeddings, populates the vector database, and trains classifiers. **Run this once** before using the app.
+**Option A: For Local Version (No Docker Required)**
+
+```bash
+python train_local.py
+```
+
+**Expected time:** 2-3 minutes for sample data, 3-5 minutes for full dataset
+
+**What happens:**
+- Loads and preprocesses news data
+- Generates embeddings for all articles using both models
+- Trains and saves two logistic regression classifiers to `models/` directory
+- **No Qdrant or Docker needed**
+
+**Option B: For Production Version (With Qdrant)**
 
 ```bash
 python train_and_load.py
 ```
 
-**Expected time:** 5-10 minutes depending on your hardware (longer if using full dataset)
+**Expected time:** 5-10 minutes depending on your hardware
 
 **What happens:**
-- Loads and preprocesses news data
-- Generates embeddings for all articles using both models
+- Everything from Option A, plus:
 - Creates two Qdrant collections (`news_minilm` and `news_bge_base`)
-- Trains and saves two logistic regression classifiers
-- Saves models to `models/` directory
+- Populates vector database with all article embeddings
+- **Requires Qdrant running**: `docker run -p 6333:6333 qdrant/qdrant`
 
 ### 5. (Optional) Evaluate Model Performance
 
@@ -160,7 +173,8 @@ The application will open in your browser at `http://localhost:8501`
 semantic-news-search/
 ├── app.py                      # Streamlit web application (Qdrant version)
 ├── app_local.py                # Streamlit web application (in-memory version)
-├── train_and_load.py           # Training and database setup script
+├── train_and_load.py           # Training + database setup (requires Qdrant)
+├── train_local.py              # Training only (no Qdrant/Docker needed)
 ├── prepare_data.py             # Data preparation utility
 ├── evaluate.py                 # Model evaluation script
 ├── requirements.txt            # Python dependencies

@@ -178,9 +178,8 @@ semantic-news-search/
 ├── prepare_data.py             # Data preparation utility
 ├── evaluate.py                 # Model evaluation script
 ├── requirements.txt            # Python dependencies
-├── README.md                   # This file
+├── README.md                   # This file (with full documentation)
 ├── QUICKSTART.md               # 5-minute setup guide
-├── EVALUATION_RESULTS.md       # Verified performance metrics
 ├── .gitignore                  # Git ignore rules
 ├── data/
 │   ├── news_sample.csv         # Sample dataset (100 random articles)
@@ -250,31 +249,67 @@ Both models are pre-trained sentence transformers from Hugging Face:
 
 ## 📊 Performance Metrics
 
-### Verified Results
+### Test Configuration
 
-Complete evaluation results are available in [EVALUATION_RESULTS.md](EVALUATION_RESULTS.md).
+- **Training Set Size**: 7,600 articles (full AG News training set)
+- **Test Set Size**: 7,600 articles (complete test set)
+- **Evaluation Date**: November 21, 2025
+- **Models Evaluated**: 2 (all-MiniLM-L6-v2, BAAI/bge-base-en-v1.5)
 
-**Full Dataset Results** (7,600 training articles, 7,600 test articles):
-- **all-MiniLM-L6-v2**: 88.71% accuracy, 88.69% F1-score
-- **BAAI/bge-base-en-v1.5**: 90.25% accuracy, 90.23% F1-score ✓ Best
+### Overall Results
 
-To verify or regenerate metrics:
-```bash
-python evaluate.py                    # Full test set
-python evaluate.py --sample-size 1000 # Quick sample evaluation
-python evaluate.py --save-results     # Save to file
-```
+| Model | Accuracy | Precision | Recall | F1-Score |
+|-------|----------|-----------|--------|----------|
+| **all-MiniLM-L6-v2** | 88.71% | 88.70% | 88.71% | 88.69% |
+| **BAAI/bge-base-en-v1.5** | **90.25%** ✓ | 90.25% | 90.25% | 90.23% |
+
+### Per-Class Performance
+
+**all-MiniLM-L6-v2:**
+| Class | Precision | Recall | F1-Score | Support |
+|-------|-----------|--------|----------|---------|
+| World | 0.9061 | 0.8732 | 0.8893 | 1900 |
+| Sports | 0.9517 | 0.9758 | 0.9636 | 1900 |
+| Business | 0.8385 | 0.8442 | 0.8413 | 1900 |
+| Sci/Tech | 0.8517 | 0.8553 | 0.8535 | 1900 |
+
+**BAAI/bge-base-en-v1.5:**
+| Class | Precision | Recall | F1-Score | Support |
+|-------|-----------|--------|----------|---------|
+| World | 0.9284 | 0.8874 | 0.9074 | 1900 |
+| Sports | 0.9556 | 0.9853 | 0.9702 | 1900 |
+| Business | 0.8598 | 0.8584 | 0.8591 | 1900 |
+| Sci/Tech | 0.8662 | 0.8789 | 0.8725 | 1900 |
+
+### Key Insights
+
+- **Best Performance**: Sports category (~96-97% F1) for both models
+- **Most Challenging**: Business category (84-86% F1) - often confused with Sci/Tech
+- **BGE Advantage**: Consistent +1.54% improvement across all metrics
+- **Speed Trade-off**: MiniLM is 6x faster, BGE provides better accuracy
+
+### Model Comparison
+
+| Aspect | all-MiniLM-L6-v2 | BAAI/bge-base-en-v1.5 |
+|--------|------------------|----------------------|
+| **Accuracy** | 88.71% | **90.25%** ✓ |
+| **Inference Time** | ~15s (7.6K articles) | ~92s (7.6K articles) |
+| **Model Size** | 80MB | 420MB |
+| **Best For** | Speed, resource-constrained | Maximum accuracy |
 
 ### System Performance
 - **Search Latency**: <100ms per query (Qdrant), ~200-500ms (local in-memory)
 - **Embedding Generation**: ~2-3 minutes for full dataset (batch processing)
 - **Memory Usage**: ~2GB with both models loaded
 
-See [EVALUATION_RESULTS.md](EVALUATION_RESULTS.md) for:
-- Detailed per-class metrics (Precision, Recall, F1)
-- Confusion matrices
-- Model comparison analysis
-- Speed vs quality trade-offs
+### Reproducing Results
+
+To verify these metrics:
+```bash
+python evaluate.py                    # Full test set
+python evaluate.py --sample-size 1000 # Quick sample evaluation
+python evaluate.py --save-results     # Save to file
+```
 
 ## 🚨 Troubleshooting
 

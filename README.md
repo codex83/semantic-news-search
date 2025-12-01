@@ -201,13 +201,13 @@ pip install torch --index-url https://download.pytorch.org/whl/cpu
 - [AG News Dataset](https://www.kaggle.com/datasets/amananandrai/ag-news-classification-dataset)
 - [MTEB Leaderboard](https://huggingface.co/spaces/mteb/leaderboard) - Embedding model benchmarks
 
-## 👤 Author
+## 👤 About This Project
 
-Developed as part of an advanced NLP course, demonstrating practical applications of:
-- Sentence transformers and embedding models
-- Vector databases and similarity search
-- Production ML deployment
-- Modern NLP application development
+A practical exploration of modern NLP techniques, demonstrating:
+- Sentence transformers and semantic embeddings
+- Vector databases for similarity search
+- Production ML deployment with Streamlit
+- Dual-mode architecture (cloud + local)
 
 ---
 
